@@ -796,7 +796,6 @@ function count(el,to){
   if($('#y27-job')) return;
   var svg=function(p){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>'};
   $('.greet .btn').insertAdjacentHTML('beforeend',' '+svg('M12 5v14M6 13l6 6 6-6'));
-  $('.meet').setAttribute('data-meet','');
   $('.wish').insertAdjacentHTML('afterbegin','<svg class="wire" viewBox="0 0 1440 190" aria-hidden="true"></svg>');
   [['job','Average job','$1,500',200,20000,100,1500],['win','Good leads you win','4 of 10',1,10,1,4],['more','Extra good leads a month','8',1,40,1,8]].forEach(function(a,i){
     var id='y27-'+a[0];
