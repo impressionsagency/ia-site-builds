@@ -847,7 +847,7 @@ var P=[
 {a:'map',b:'Tree service',d:'Mon',c:'Google Business Profile',t:'Storm cleanup, done this week',x:'Monday, January 4 at 10:00 AM',q:'Found you on Google. A big limb came down on our fence. Can you come take a look?',r:'Quote requested',v:[900,1800,3200]},
 {a:'blog',b:'Kitchen remodeler',d:'Tue',c:'Blog',t:'What a kitchen remodel costs in 2027',x:'Tuesday, January 5 at 9:00 AM',q:'I read your article on remodel costs. Can we set a time for you to come measure?',r:'Hot prospect',v:[12000,18000,26000]},
 {a:'tik',b:'Sign shop',d:'Wed',c:'TikTok',t:'Watch a storefront sign go up',x:'Wednesday, January 6 at 6:30 PM',q:'I saw your video. We open in March, and we need a sign like that one.',r:'Quote requested',v:[3500,5500,8000]},
-{a:'van',b:'Event rentals',d:'Thu',c:'Instagram and Facebook',t:'Tents and tables for spring weddings',x:'Thursday, January 7 at noon',q:'Hi, do you buy used folding chairs?',r:'Wrong service',v:[]}];
+{a:'van',b:'Event rentals',d:'Thu',c:'Instagram and Facebook',t:'Tents and tables for spring weddings',x:'Thursday, January 7 at noon',q:'I love your tent photos. We’re getting married in May with 150 guests. What would that cost?',r:'Quote requested',v:[2800,4200,6500]}];
 
 /* Content Hub: tap, or swipe the card */
 (function(){
@@ -922,13 +922,12 @@ var P=[
       call.querySelector('button').onclick=function(){begin(true)}; if(foc) call.querySelector('button').focus({preventScroll:true}); return;
     }
     var i=order[n],p=P[i];
-    call.innerHTML='<div class="from">'+TEL+'<div><b>Call '+(n+1)+' of 4, '+p.b.toLowerCase()+'</b>Came from: '+p.c+'</div></div>'+wave(i+1)+'<blockquote>“'+p.q+'”</blockquote><p class="ai"><b>AI review</b> '+(p.v.length?'Good call. '+p.r+', about '+usd(est(i))+'.':'Not a good call. '+p.r+'.')+'</p><div class="ask"><p>Was this a good call?</p><div class="thumbs"><button type="button">'+UP+'Good call</button><button type="button" class="no2">'+DN+'Bad call</button></div></div>';
+    call.innerHTML='<div class="from">'+TEL+'<div><b>Call '+(n+1)+' of 4, '+p.b.toLowerCase()+'</b>Came from: '+p.c+'</div></div>'+wave(i+1)+'<blockquote>“'+p.q+'”</blockquote><p class="ai"><b>AI review</b> '+'Good call. '+p.r+', about '+usd(est(i))+'.'+'</p><div class="ask"><p>Was this a good call?</p><div class="thumbs"><button type="button">'+UP+'Good call</button><button type="button" class="no2">'+DN+'Bad call</button></div></div>';
     var b=call.querySelectorAll('button'),ask=call.querySelector('.ask');
     b[1].onclick=function(){put(i,0,true)};
     b[0].onclick=function(){
-      var opts=p.v.length?p.v:[250,500,1000];
-      ask.innerHTML='<p>What is this lead worth?</p><div class="worth">'+opts.map(function(v){return '<button type="button">'+usd(v)+'</button>'}).join('')+'</div>';
-      Array.prototype.forEach.call(ask.querySelectorAll('button'),function(x,k){x.onclick=function(){put(i,opts[k],true)}});
+      ask.innerHTML='<p>What is this lead worth?</p><div class="worth">'+p.v.map(function(v){return '<button type="button">'+usd(v)+'</button>'}).join('')+'</div>';
+      Array.prototype.forEach.call(ask.querySelectorAll('button'),function(x,k){x.onclick=function(){put(i,p.v[k],true)}});
       ask.querySelector('button').focus({preventScroll:true});
     };
     if(foc) b[0].focus({preventScroll:true});
